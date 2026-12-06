@@ -1,0 +1,75 @@
+{
+  "durationSeconds": 30,
+  "fps": 30,
+  "totalFrames": 900,
+  "width": 1920,
+  "height": 1080,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "start_time": "0.000000",
+      "duration": "30.000000"
+    },
+    {
+      "codec_name": "aac",
+      "start_time": "0.000000",
+      "duration": "30.000000"
+    }
+  ],
+  "deterministicFrames": [
+    60,
+    166,
+    345,
+    500,
+    659,
+    660,
+    899
+  ],
+  "joinedFrames": [
+    0,
+    119,
+    120,
+    299,
+    300,
+    659,
+    660,
+    899
+  ],
+  "rerenderedShot": "S03",
+  "unchangedShots": [
+    "S01",
+    "S02",
+    "S04"
+  ],
+  "timings": {
+    "S01": {
+      "frames": 120,
+      "seconds": 11.3,
+      "timeBase": "1/90000"
+    },
+    "S02": {
+      "frames": 180,
+      "seconds": 17.1,
+      "timeBase": "1/90000"
+    },
+    "S03": {
+      "frames": 360,
+      "seconds": 33.7,
+      "timeBase": "1/90000"
+    },
+    "S04": {
+      "frames": 240,
+      "seconds": 22.1,
+      "timeBase": "1/90000"
+    }
+  },
+  "proofOriginalSha256": "f60372737aa4193a8265d937154ad49be6e5636e5686b5c07b8779521b2d433e",
+  "proofUpdatedSha256": "507925ee17378a918fe89b0e1304c91e626f982fbad3710c7e456cf0da2b0d3f",
+  "segmentSha256": {
+    "S01": "7309888fed40afddd0e92771d8e013bb8e40d1ccc277118a9018afdba8aeb0ad",
+    "S02": "3242638dc96b4d04e54c1330571c9b2300017a85f214b51245a086ca7ca542ba",
+    "S03": "507925ee17378a918fe89b0e1304c91e626f982fbad3710c7e456cf0da2b0d3f",
+    "S04": "34b8f82360efc4a09424b5f71009c1eda9c25af9b044cc84da10611056564178"
+  },
+  "outputSha256": "24da4fc36b06ee0704418490527c166c96fa4f49301f2b3d5e5ec795fb6b344f"
+}

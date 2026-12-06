@@ -2,7 +2,7 @@
 
 从一个自然语言主题出发，逐步制作事实可追溯、画面能解释机制、可按帧复查的知识科普动画。
 
-首版提供《三门问题》的完整示例，从出处、分镜与帧时间轴，到编程渲染、局部重渲和 MP4 导出。[下载 30 秒样片](https://github.com/lemon-neko/vibe-knowledge-workflow/releases/latest) · [查看示例源码与复现步骤](monty-hall/README.md)
+首版提供《三门问题》的完整示例，从出处、分镜与帧时间轴，到编程渲染、局部重渲和 MP4 导出。[下载 30 秒样片](docs/sample/monty-hall.mp4?raw=true) · [字幕、关键帧和核验记录](docs/sample/) · [查看示例源码与复现步骤](monty-hall/README.md)
 
 ## 当前进度
 
@@ -29,4 +29,4 @@
 
 ## 许可证
 
-仓库的原创代码和文档以及发布页的原创样片适用 [MIT 许可证](LICENSE)。第三方工具、字体和参考资料各自适用其原许可。运行渲染器时请查阅 [Remotion 授权条款](https://www.remotion.dev/docs/license/faq)。样片使用的 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 采用 SIL Open Font License。
+仓库的原创代码和文档以及原创样片适用 [MIT 许可证](LICENSE)。第三方工具、字体和参考资料各自适用其原许可。运行渲染器时请查阅 [Remotion 授权条款](https://www.remotion.dev/docs/license/faq)。样片使用的 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 采用 SIL Open Font License。
