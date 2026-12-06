@@ -55,7 +55,9 @@ pcm = array("h", (round(32767 * value * min(1, (sample_count - i) / (sample_rate
                   for i, value in enumerate(mix)))
 if sys.byteorder != "little":
     pcm.byteswap()
-with wave.open(str(PROJECT / "public/score.wav"), "wb") as output:
+score = PROJECT / "public/score.wav"
+score.parent.mkdir(exist_ok=True)
+with wave.open(str(score), "wb") as output:
     output.setparams((1, 2, sample_rate, 0, "NONE", "not compressed"))
     output.writeframes(pcm.tobytes())
 
