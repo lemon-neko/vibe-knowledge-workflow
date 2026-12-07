@@ -1,0 +1,399 @@
+.life-film {
+  --foreground: #fff0da;
+  --muted: #b4b0ab;
+  --hairline: #443e36;
+  color: var(--foreground);
+  font-family: "Noto Sans SC Variable", sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 8%, #31251f 0%, transparent 44%),
+    linear-gradient(160deg, #1a1b22, #10141a 52%, #171719);
+}
+
+.life-film * {
+  box-sizing: border-box;
+}
+
+.life-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 56% 55%,
+    var(--move-color),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.life-header,
+.life-ticker,
+.life-chart,
+.life-event,
+.life-progress {
+  position: absolute;
+  left: 68px;
+  right: 108px;
+}
+
+.life-header {
+  top: 112px;
+  translate: 0 0;
+}
+
+.life-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--hairline);
+  color: var(--muted);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.life-series {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #ffd18f;
+}
+
+.life-series::before {
+  content: "";
+  width: 7px;
+  height: 28px;
+  background: #ffd18f;
+}
+
+.life-header h1 {
+  margin: 12px 0 0;
+  font-size: 112px;
+  font-weight: 900;
+  line-height: 1.17;
+  letter-spacing: -0.055em;
+}
+
+.life-header h1 span {
+  margin-left: 10px;
+  color: #c2b6a3;
+  font-size: 67px;
+}
+
+.life-ticker {
+  top: 358px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-top: 2px solid var(--hairline);
+  padding: 20px 0 0;
+}
+
+.life-label,
+.life-change {
+  color: var(--muted);
+  font-size: 31px;
+  font-weight: 700;
+}
+
+.life-number,
+.life-age span {
+  font-family: "Noto Sans SC Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.life-number {
+  color: var(--move-color);
+  font-size: 156px;
+  margin: 6px 0 10px;
+  letter-spacing: -0.065em;
+  scale: 1;
+  transform-origin: left center;
+}
+
+.life-change {
+  color: var(--move-color);
+}
+
+.life-age {
+  color: var(--muted);
+  font-size: 38px;
+  font-weight: 700;
+  padding-bottom: 23px;
+}
+
+.life-age span {
+  color: var(--foreground);
+  font-size: 86px;
+}
+
+.life-age .life-age-label {
+  font-size: 68px;
+}
+
+.life-chart {
+  top: 634px;
+}
+
+.life-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.life-event {
+  top: 1404px;
+  min-height: 268px;
+  border-top: 3px solid var(--move-color);
+  border-bottom: 2px solid var(--hairline);
+  padding: 20px 4px 27px;
+  translate: 0 0;
+}
+
+.life-event-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 53px;
+  color: var(--muted);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.life-accent {
+  padding: 4px 15px 7px;
+  border-radius: 6px;
+  background: var(--move-color);
+  color: #151218;
+  color: contrast-color(var(--move-color));
+}
+
+.life-comparison {
+  color: var(--move-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.life-event h2 {
+  margin: 10px 0 9px;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+}
+
+.life-caption {
+  color: #e5dbc9;
+  font-size: 39px;
+  line-height: 1.42;
+}
+
+.life-progress {
+  bottom: 187px;
+  height: 6px;
+  background: var(--hairline);
+}
+
+.life-progress div {
+  height: 100%;
+  scale: 1;
+  transform-origin: left;
+  background: #ffd18f;
+}
+
+.life-market {
+  --foreground: #f1f2ef;
+  --muted: #aab7c6;
+  --hairline: #32414e;
+  background:
+    radial-gradient(ellipse at 90% 4%, #1a2532, transparent 45%), #080e15;
+}
+
+.life-market .life-header {
+  top: 95px;
+}
+
+.life-market .life-meta {
+  border-bottom-color: #927855;
+  padding-bottom: 15px;
+}
+
+.life-market .life-header h1 {
+  margin-top: 10px;
+  font-size: 77px;
+  letter-spacing: -0.045em;
+}
+
+.life-market .life-header h1 span {
+  color: #d6bb80;
+  margin-left: 23px;
+  font-size: 40px;
+}
+
+.life-market .life-ticker {
+  top: 257px;
+  height: 186px;
+  border-top-color: transparent;
+  border-bottom: 2px solid var(--hairline);
+  padding: 0 2px 16px;
+}
+
+.life-market .life-ticker > div:first-child {
+  order: 1;
+  min-width: 270px;
+  text-align: right;
+}
+
+.life-market .life-number {
+  font-size: 112px;
+  transform-origin: right bottom;
+  margin: 2px 0 5px;
+}
+
+.life-market .life-label,
+.life-market .life-change {
+  font-size: 25px;
+}
+
+.life-market .life-age {
+  padding-bottom: 18px;
+}
+
+.life-market .life-age span {
+  color: #f3d8a2;
+  font-size: 90px;
+}
+
+.life-market .life-age .life-age-label {
+  font-size: 71px;
+}
+
+.life-market .life-chart {
+  top: 468px;
+}
+
+.life-candle-current {
+  filter: drop-shadow(0 0 10px var(--move-color));
+}
+
+.life-phases,
+.life-recent {
+  position: absolute;
+  left: 68px;
+  right: 108px;
+}
+
+.life-phases {
+  top: 1207px;
+  display: flex;
+  gap: 5px;
+  height: 58px;
+  color: #b8c3cf;
+}
+
+.life-phases span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: #17222f;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.life-phases span[aria-current="step"] {
+  color: #14171d;
+  background: #d6bb80;
+}
+
+.life-market .life-event {
+  top: 1298px;
+  min-height: 218px;
+  padding: 10px 19px 16px;
+  background: #13202a;
+  border-top-width: 2px;
+  border-left: 7px solid var(--move-color);
+}
+
+.life-market .life-event-meta {
+  font-size: 27px;
+  min-height: 44px;
+}
+
+.life-market .life-event h2 {
+  margin: 6px 0 6px;
+  font-size: 63px;
+}
+
+.life-market .life-caption {
+  color: #d8e1e8;
+  font-size: 33px;
+}
+
+.life-recent {
+  top: 1536px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.life-recent li {
+  display: grid;
+  grid-template-columns: 144px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 79px;
+  padding: 0 14px;
+  border-bottom: 2px solid #293643;
+  color: #dce5ed;
+  font-size: 33px;
+  font-weight: 700;
+}
+
+.life-recent time {
+  color: #aab7c6;
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+}
+
+.life-question {
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(112deg, transparent 52%, #162939 52.4%, transparent 53%),
+    radial-gradient(ellipse at 48% 44%, #192630, #080e15 64%);
+}
+
+.life-question-copy {
+  width: 930px;
+  padding: 26px 0 40px;
+  text-align: center;
+  translate: 0 0;
+}
+
+.life-question p {
+  margin: 0;
+  line-height: 1.14;
+  font-size: 76px;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+}
+
+.life-question p strong {
+  color: #e3c888;
+}
+
+.life-question p + p {
+  font-size: 138px;
+  margin-top: 24px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid #927855;
+}
+
+.life-question p + p strong {
+  color: #ff826b;
+}
+
+.life-question-copy > div {
+  margin-top: 24px;
+  color: #b8c3cf;
+  font-size: 33px;
+}

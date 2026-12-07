@@ -2,23 +2,39 @@
 
 从一个自然语言主题出发，逐步制作事实可追溯、画面能解释机制、可按帧复查的知识科普动画。
 
-首版提供《三门问题》的完整示例，从出处、分镜与帧时间轴，到编程渲染、局部重渲和 MP4 导出。[下载 30 秒样片](docs/sample/monty-hall.mp4?raw=true) · [字幕、关键帧和核验记录](docs/sample/) · [查看示例源码与复现步骤](monty-hall/README.md)
+## 制作入口
 
-## 当前进度
+每期先选择栏目和题材，写明要改变的直觉、证据、分镜和视听设计。最难镜头先做静帧，随后用 30 秒样片核验，审核通过后再扩片。
 
-- [x] 完成三个参考项目的源码调研、技术选型和制作流程设计。
-- [x] 确定《三门问题》的 30 秒样片分镜和验收标准。
-- [x] 实现最难的一镜，验证中文字形、可读性和同帧一致性。
-- [x] 本地导出四镜样片，核验关键帧、字幕、音画同步和局部重渲。
+- [知识视频制作体系](docs/production-workflow.md)定义从选题到成片的职责、交付物和审核命令。
+- [内容目录](production/catalog.json)维护五种题材、三条栏目、视觉设计、动效语义和七项评分。
+- [作品与方法参考](docs/creative-references.md)记录选题与设计案例，并链接原片或可追溯的拆解。
+- [自然语言制作约定](AGENTS.md)供 Codex 接到选题时直接按流程执行。
 
-样片的源码、制作单和复现方式见[《三门问题》](monty-hall/README.md)。通用主题生产流程仍按设计文档推进。
+## 视频工作流
+
+| 模板 | 适用内容 | 示例 |
+| --- | --- | --- |
+| 知识科普 | 用机制图和逐步推演讲清一个现象 | 《三门问题》横屏 30 秒。[制作单与复现](monty-hall/README.md) · [原版样片](docs/sample/monty-hall.mp4?raw=true) |
+| 人生 K 线 | 按年龄或年份串联人物经历，用涨跌、回撤和恢复讲一段人物故事 | 《林舟的一生》与《黄仁勋·从洗碗到 AI 计算》，各 30 秒竖屏。[制作流程](docs/life-stock-workflow.md) · [黄仁勋的分镜与出处](docs/jensen-huang.md) |
+
+后续视频默认配乐为霓虹兔的《Vibe知识大赏》。[曲目设置](music/default.json)指定本地素材，镜头剪接和揭晓按每期选段的实测节拍安排。
+
+## 项目结构
+
+- [`production/`](production/)保存每期导演单及后续样片审核。
+- [`monty-hall/src/films.json`](monty-hall/src/films.json)登记作品、时间轴和输出位置。两个模板各自维护分镜与画面组件。
+- [`monty-hall/scripts/prepare.py`](monty-hall/scripts/prepare.py)核对镜头、字幕、拍点及音频版本，输出配乐和 `.srt`。
+- [`monty-hall/scripts/render.mjs`](monty-hall/scripts/render.mjs)为两个模板统一提供抽帧预览、分镜渲染、局部重渲、合成与核验。
+
+两个模板共用 `monty-hall/` 下的 Remotion 工程与依赖。`npm run plan` 核对导演单、镜头与出处；`npm run review` 和 `npm run render` 默认选择《三门问题》，加 `-- --film life-stock` 或 `-- --film jensen-huang` 选择人生 K 线。导出后用 `npm run quality` 核验样片审核。
 
 ## 设计文档
 
 - [技术调研与架构设计](docs/technical-design.md)涵盖三个参考项目、SVG/Canvas 与 Remotion/HyperFrames 的比较、制作阶段和样片验收。
 - [PDF 阅读版](docs/technical-design.pdf)是 2026-11-25 调研的归档。后续设计更新以 Markdown 为准。
 
-首版计划采用 **Remotion + React/TypeScript + SVG/HTML**，以整数帧时间轴驱动画面、字幕和声音事件，使用 FFmpeg 混音和封装 MP4。
+样片采用 **Remotion + React/TypeScript + SVG/HTML**，以整数帧时间轴驱动画面、字幕和声音事件，使用 FFmpeg 混音和封装 MP4。
 
 ## 后续维护
 

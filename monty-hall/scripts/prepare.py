@@ -1,18 +1,30 @@
-"""Build the original score and SRT from the approved frame timeline."""
+"""Prepare the selected BGM excerpt and subtitles from the approved timeline."""
+from argparse import ArgumentParser
 from array import array
+from hashlib import sha256
 from json import loads
-from math import exp, sin, tau
+from math import cos, pi
 from pathlib import Path
+import os
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import wave
 
 PROJECT = Path(__file__).resolve().parents[1]
-timeline = loads((PROJECT / "src/timeline.json").read_text())
+ROOT = PROJECT.parent
+preset = loads((ROOT / "music/default.json").read_text())
+films = loads((PROJECT / "src/films.json").read_text())
+parser = ArgumentParser()
+parser.add_argument("--film", choices=films, default="monty-hall")
+film_id = parser.parse_args().film
+film = films[film_id]
+timeline = loads((PROJECT / film["timeline"]).read_text())
 fps, frames = timeline["fps"], timeline["totalFrames"]
+music = timeline["music"]
 sample_rate = 48_000
-assert sample_rate % fps == 0
-samples_per_frame = sample_rate // fps
-sample_count = frames * samples_per_frame
+sample_count = frames * sample_rate // fps
+duration = frames / fps
 
 for track in ("shots", "captions"):
     last = 0
@@ -21,45 +33,85 @@ for track in ("shots", "captions"):
         last = item["to"]
     assert last == frames, track
 
-beat_frames = fps * 60 // timeline["music"]["bpm"]
-assert beat_frames * timeline["music"]["bpm"] == fps * 60
-for cue in timeline["music"]["cues"]:
-    assert 0 <= cue["frame"] < frames and cue["frame"] % beat_frames == 0
+beat_frames = {beat["frame"] for beat in music["beats"]}
+cut_frames = {shot["from"] for shot in timeline["shots"][1:]}
+cue_frames = {cue["frame"] for cue in music["cues"]}
+assert cut_frames | cue_frames <= beat_frames
+for beat in music["beats"]:
+    assert 0 <= beat["frame"] < frames
+    assert abs(beat["frame"] / fps - (beat["sourceSeconds"] - music["startSeconds"])) <= 0.5 / fps + 1e-6
 
-mix = [0.0] * sample_count
+accents = [cue for cue in music["cues"] if "accent" in cue]
+last_accent_end = 0
+for cue in accents:
+    hit, accent = cue["frame"], cue["accent"]
+    lead, move, hold = (accent[key] for key in ("leadFrames", "riseFrames", "holdFrames"))
+    assert all(type(value) is int for value in (lead, move, hold)), cue
+    assert lead >= 0 and move > 0 and hold > 0, cue
+    assert accent.get("camera") in {None, "push", "pull"}, cue
+    if "prepareFrame" in accent:
+        prepare = accent["prepareFrame"]
+        assert last_accent_end <= prepare < hit - lead, cue
+        assert {prepare, hit + move, hit + move + hold} <= beat_frames, cue
+    chapter = next(item for item in timeline["shots"] if item["from"] <= hit < item["to"])
+    event = next(item for item in timeline["captions"] if item["from"] == hit)
+    assert any(item.get("age") == accent["referenceAge"] and item["from"] < hit for item in timeline["captions"]), cue
+    assert last_accent_end <= hit - lead and chapter["from"] <= hit - lead, cue
+    last_accent_end = hit + move + hold
+    assert last_accent_end <= min(event["to"], chapter["to"]), cue
+    if "duckDb" in accent:
+        assert lead >= 2 and -24 <= accent["duckDb"] < 0, cue
 
-def tone(frame, midi, gain, duration, decay):
-    start = frame * samples_per_frame
-    frequency = 440 * (2 ** ((midi - 69) / 12))
-    for offset in range(min(round(duration * sample_rate), sample_count - start)):
-        t = offset / sample_rate
-        phase = tau * frequency * t
-        envelope = min(1.0, t / 0.012, (duration - t) / 0.045) * exp(-t / decay)
-        mix[start + offset] += gain * envelope * (sin(phase) + 0.18 * sin(2 * phase))
+source = Path(os.environ.get("VIBE_BGM", str(ROOT / preset["localFile"]))).expanduser()
+if not source.is_file():
+    raise SystemExit(f'请提供「{preset["artist"]} - {preset["title"]}」的音频文件。默认路径为 {source}')
+if sha256(source.read_bytes()).hexdigest() != preset["sha256"]:
+    raise SystemExit("音频与本片的节拍记录不匹配。更换音频版本后请重新核对片段起点和节拍。")
 
-chords = [(45, 57, 60, 64), (41, 57, 60, 65), (48, 55, 60, 64), (43, 55, 59, 62)]
-for beat, frame in enumerate(range(0, frames, beat_frames)):
-    root, *notes = chords[(beat // 4) % len(chords)]
-    tone(frame, notes[beat % len(notes)], 0.105, 0.58, 0.20)
-    if beat % 2 == 0:
-        tone(frame, root, 0.12, 1.1, 0.42)
-
-motifs = {"open": (81,), "lose": (52, 55), "win": (72, 76), "answer": (72, 76, 79, 84)}
-for cue in timeline["music"]["cues"]:
-    for midi in motifs[cue["kind"]]:
-        tone(cue["frame"], midi, 0.09, 0.9, 0.29)
-
-peak = max(abs(value) for value in mix)
-assert 0.1 < peak < 0.9, peak
-pcm = array("h", (round(32767 * value * min(1, (sample_count - i) / (sample_rate * .7)))
-                  for i, value in enumerate(mix)))
-if sys.byteorder != "little":
-    pcm.byteswap()
-score = PROJECT / "public/score.wav"
+score = PROJECT / f"public/score-{film_id}.wav"
 score.parent.mkdir(exist_ok=True)
-with wave.open(str(score), "wb") as output:
-    output.setparams((1, 2, sample_rate, 0, "NONE", "not compressed"))
-    output.writeframes(pcm.tobytes())
+cli = PROJECT / "node_modules/@remotion/cli/remotion-cli.js"
+with TemporaryDirectory(dir=score.parent) as directory:
+    temp = Path(directory)
+    decoded = temp / "decoded.wav"
+    subprocess.run([
+        "node", str(cli), "ffmpeg", "-nostdin", "-v", "error",
+        "-i", str(source), "-ss", str(music["startSeconds"]), "-t", str(duration),
+        "-map", "0:a:0", "-ar", str(sample_rate), "-ac", "2",
+        "-af", "volume=-3dB", "-c:a", "pcm_s16le", str(decoded),
+    ], check=True, cwd=PROJECT)
+    with wave.open(str(decoded), "rb") as wav:
+        assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) == (2, 2, sample_rate)
+        assert wav.getnframes() == sample_count, "音频片段时长不足以覆盖视频"
+        pcm = array("h", wav.readframes(sample_count))
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    for cue in accents:
+        accent = cue["accent"]
+        if "duckDb" not in accent:
+            continue
+        end = cue["frame"] * sample_rate // fps
+        start = (cue["frame"] - accent["leadFrames"]) * sample_rate // fps
+        edge = (end - start) // 3
+        minimum = 10 ** (accent["duckDb"] / 20)
+        for sample in range(start, end):
+            position = min(sample - start, end - 1 - sample, edge) / edge
+            gain = 1 - (1 - minimum) * (1 - cos(pi * position)) / 2
+            for channel in range(2):
+                index = 2 * sample + channel
+                pcm[index] = round(pcm[index] * gain)
+    fade_end_samples = int(sample_rate * 0.65) * 2
+    for i in range(fade_end_samples):
+        index = len(pcm) - fade_end_samples + i
+        pcm[index] = round(pcm[index] * (fade_end_samples - 1 - i) / (fade_end_samples - 1))
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    prepared = temp / "score.wav"
+    with wave.open(str(prepared), "wb") as wav:
+        wav.setparams((2, 2, sample_rate, 0, "NONE", "not compressed"))
+        wav.writeframes(pcm.tobytes())
+    prepared.replace(score)
+
 
 def timestamp(frame):
     seconds, millis = divmod(round(frame * 1000 / fps), 1000)
@@ -67,9 +119,10 @@ def timestamp(frame):
     hour, minute = divmod(minutes, 60)
     return f"{hour:02d}:{minute:02d}:{second:02d},{millis:03d}"
 
-renders = PROJECT / "renders"
-renders.mkdir(exist_ok=True)
+
+renders = PROJECT / film["output"]
+renders.mkdir(parents=True, exist_ok=True)
 subtitles = "\n\n".join(f'{i}\n{timestamp(c["from"])} --> {timestamp(c["to"])}\n{c["text"]}'
                          for i, c in enumerate(timeline["captions"], 1))
-(renders / "monty-hall.srt").write_text(subtitles + "\n", encoding="utf-8")
-print(f"Prepared {sample_count / sample_rate:.3f}s original score and {len(timeline['captions'])} subtitles")
+(renders / f"{film_id}.srt").write_text(subtitles + "\n", encoding="utf-8")
+print(f'Prepared {duration:.3f}s of {preset["artist"]} - {preset["title"]} from {music["startSeconds"]:.3f}s')

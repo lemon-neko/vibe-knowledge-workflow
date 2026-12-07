@@ -1,7 +1,7 @@
 {
-  "name": "monty-hall",
+  "name": "vibe-video-studio",
   "version": "1.0.0",
-  "description": "30-second Monty Hall explainer and render verification",
+  "description": "Frame-driven knowledge videos and biography charts",
   "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
@@ -26,9 +26,11 @@
   },
   "scripts": {
     "dev": "remotion studio",
+    "plan": "node scripts/production.mjs",
+    "quality": "node scripts/production.mjs --quality",
     "prep": "python3 scripts/prepare.py",
-    "review": "npm run prep && node scripts/render.mjs --review",
-    "render": "npm run prep && node scripts/render.mjs",
+    "review": "node scripts/render.mjs --review",
+    "render": "node scripts/render.mjs",
     "lint": "eslint src && tsc"
   }
 }

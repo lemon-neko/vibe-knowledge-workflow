@@ -1,0 +1,410 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 900,
+  "subject": {
+    "name": "林舟",
+    "fictional": true
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "from": 0,
+      "to": 126,
+      "label": "故事开盘"
+    },
+    {
+      "id": "S02",
+      "from": 126,
+      "to": 317,
+      "label": "趋势上行"
+    },
+    {
+      "id": "S03",
+      "from": 317,
+      "to": 636,
+      "label": "跌落与重建"
+    },
+    {
+      "id": "S04",
+      "from": 636,
+      "to": 900,
+      "label": "走向收盘"
+    }
+  ],
+  "captions": [
+    {
+      "from": 0,
+      "to": 62,
+      "age": 0,
+      "close": 100,
+      "high": 102,
+      "low": 98,
+      "title": "他卖掉电脑发工资",
+      "text": "工作室跌到 42，他手里只剩一张草图。"
+    },
+    {
+      "from": 62,
+      "to": 94,
+      "age": 15,
+      "close": 113,
+      "high": 119,
+      "low": 96,
+      "title": "第一次获奖",
+      "text": "15 岁，凭一张画拿了奖。"
+    },
+    {
+      "from": 94,
+      "to": 126,
+      "age": 18,
+      "close": 120,
+      "high": 124,
+      "low": 109,
+      "title": "考上美术专业",
+      "text": "18 岁，第一次进城学画。"
+    },
+    {
+      "from": 126,
+      "to": 158,
+      "age": 22,
+      "close": 132,
+      "high": 140,
+      "low": 108,
+      "title": "拿到第一份工作",
+      "text": "22 岁，他成了一名设计师。"
+    },
+    {
+      "from": 158,
+      "to": 206,
+      "age": 25,
+      "close": 144,
+      "high": 149,
+      "low": 128,
+      "title": "辞职去接单",
+      "text": "25 岁，他辞了职，靠接单养活自己。"
+    },
+    {
+      "from": 206,
+      "to": 254,
+      "age": 28,
+      "close": 158,
+      "high": 168,
+      "low": 127,
+      "title": "押上全部积蓄",
+      "text": "28 岁，租下工作室，招了四个人。"
+    },
+    {
+      "from": 254,
+      "to": 317,
+      "age": 31,
+      "close": 149,
+      "high": 162,
+      "low": 144,
+      "title": "最大的客户拖款",
+      "text": "31 岁，钱没到账，工资照发。"
+    },
+    {
+      "from": 317,
+      "to": 380,
+      "age": 34,
+      "close": 42,
+      "high": 153,
+      "low": 32,
+      "title": "卖掉电脑发工资",
+      "text": "34 岁，大客户撤单。他结清工资，关了门。"
+    },
+    {
+      "from": 380,
+      "to": 412,
+      "age": 37,
+      "close": 54,
+      "high": 61,
+      "low": 36,
+      "title": "借台电脑重来",
+      "text": "37 岁，他借了台电脑，替一家面馆画招牌。"
+    },
+    {
+      "from": 412,
+      "to": 444,
+      "age": 40,
+      "close": 76,
+      "high": 83,
+      "low": 49,
+      "title": "一块招牌救活他",
+      "text": "40 岁，面馆老板把他介绍给整条街。"
+    },
+    {
+      "from": 444,
+      "to": 509,
+      "age": 43,
+      "close": 103,
+      "high": 113,
+      "low": 68,
+      "title": "整条街都找他",
+      "text": "43 岁，街坊凑钱，请他重做整条街的招牌。"
+    },
+    {
+      "from": 509,
+      "to": 572,
+      "age": 51,
+      "close": 182,
+      "high": 190,
+      "low": 97,
+      "title": "拿到自己的代表作",
+      "text": "51 岁，这条街成了他的代表作。"
+    },
+    {
+      "from": 572,
+      "to": 636,
+      "age": 58,
+      "close": 161,
+      "high": 187,
+      "low": 153,
+      "title": "推掉外地大单",
+      "text": "58 岁，他把时间留给父亲，也给自己。"
+    },
+    {
+      "from": 636,
+      "to": 700,
+      "age": 66,
+      "close": 192,
+      "high": 199,
+      "low": 155,
+      "title": "把手艺交给徒弟",
+      "text": "66 岁，招牌越做越多，他开始带徒弟。"
+    },
+    {
+      "from": 700,
+      "to": 748,
+      "age": 74,
+      "close": 166,
+      "high": 198,
+      "low": 161,
+      "title": "交出工作室钥匙",
+      "text": "74 岁，他把钥匙交给徒弟。"
+    },
+    {
+      "from": 748,
+      "to": 780,
+      "age": 80,
+      "close": 176,
+      "high": 183,
+      "low": 160,
+      "title": "把旧稿编成画册",
+      "text": "80 岁，他把手绘稿一页页收好。"
+    },
+    {
+      "from": 780,
+      "to": 900,
+      "age": 86,
+      "close": 184,
+      "high": 191,
+      "low": 170,
+      "title": "把面馆放在第一页",
+      "text": "86 岁，画册第一页，还是那家小面馆。"
+    }
+  ],
+  "music": {
+    "startSeconds": 0,
+    "beats": [
+      {
+        "frame": 62,
+        "sourceSeconds": 2.065306,
+        "label": "第一次获奖"
+      },
+      {
+        "frame": 94,
+        "sourceSeconds": 3.146667,
+        "label": "考上美术专业"
+      },
+      {
+        "frame": 126,
+        "sourceSeconds": 4.200454,
+        "label": "拿到第一份工作"
+      },
+      {
+        "frame": 158,
+        "sourceSeconds": 5.269333,
+        "label": "辞职去接单"
+      },
+      {
+        "frame": 206,
+        "sourceSeconds": 6.864399,
+        "label": "押上全部积蓄"
+      },
+      {
+        "frame": 254,
+        "sourceSeconds": 8.458667,
+        "label": "最大的客户拖款"
+      },
+      {
+        "frame": 302,
+        "sourceSeconds": 10.058667,
+        "label": "低谷·收紧镜头"
+      },
+      {
+        "frame": 317,
+        "sourceSeconds": 10.575964,
+        "label": "卖掉电脑发工资"
+      },
+      {
+        "frame": 332,
+        "sourceSeconds": 11.077333,
+        "label": "低谷·触底"
+      },
+      {
+        "frame": 349,
+        "sourceSeconds": 11.648,
+        "label": "低谷·松开镜头"
+      },
+      {
+        "frame": 380,
+        "sourceSeconds": 12.681179,
+        "label": "借台电脑重来"
+      },
+      {
+        "frame": 412,
+        "sourceSeconds": 13.738667,
+        "label": "一块招牌救活他"
+      },
+      {
+        "frame": 444,
+        "sourceSeconds": 14.806349,
+        "label": "整条街都找他"
+      },
+      {
+        "frame": 493,
+        "sourceSeconds": 16.421333,
+        "label": "高潮·向前追"
+      },
+      {
+        "frame": 509,
+        "sourceSeconds": 16.97,
+        "label": "高能段首拍 · 拿到自己的代表作"
+      },
+      {
+        "frame": 525,
+        "sourceSeconds": 17.490249,
+        "label": "高潮·越过旧高"
+      },
+      {
+        "frame": 541,
+        "sourceSeconds": 18.032,
+        "label": "高潮·松开镜头"
+      },
+      {
+        "frame": 572,
+        "sourceSeconds": 19.056689,
+        "label": "推掉外地大单"
+      },
+      {
+        "frame": 636,
+        "sourceSeconds": 21.201814,
+        "label": "把手艺交给徒弟"
+      },
+      {
+        "frame": 700,
+        "sourceSeconds": 23.327438,
+        "label": "交出工作室钥匙"
+      },
+      {
+        "frame": 748,
+        "sourceSeconds": 24.938667,
+        "label": "把旧稿编成画册"
+      },
+      {
+        "frame": 780,
+        "sourceSeconds": 25.99093,
+        "label": "把面馆放在第一页"
+      }
+    ],
+    "cues": [
+      {
+        "frame": 62,
+        "kind": "event"
+      },
+      {
+        "frame": 94,
+        "kind": "event"
+      },
+      {
+        "frame": 126,
+        "kind": "event"
+      },
+      {
+        "frame": 158,
+        "kind": "event"
+      },
+      {
+        "frame": 206,
+        "kind": "event"
+      },
+      {
+        "frame": 254,
+        "kind": "event"
+      },
+      {
+        "frame": 317,
+        "kind": "event",
+        "accent": {
+          "label": "工作室停业",
+          "leadFrames": 0,
+          "riseFrames": 15,
+          "holdFrames": 17,
+          "referenceAge": 28,
+          "camera": "push",
+          "sign": "停业",
+          "prepareFrame": 302
+        }
+      },
+      {
+        "frame": 380,
+        "kind": "event"
+      },
+      {
+        "frame": 412,
+        "kind": "event"
+      },
+      {
+        "frame": 444,
+        "kind": "event"
+      },
+      {
+        "frame": 509,
+        "kind": "event",
+        "accent": {
+          "label": "重回高点",
+          "leadFrames": 8,
+          "riseFrames": 16,
+          "holdFrames": 16,
+          "referenceAge": 34,
+          "duckDb": -8,
+          "camera": "pull",
+          "sign": "小面馆",
+          "prepareFrame": 493
+        }
+      },
+      {
+        "frame": 572,
+        "kind": "event"
+      },
+      {
+        "frame": 636,
+        "kind": "event"
+      },
+      {
+        "frame": 700,
+        "kind": "event"
+      },
+      {
+        "frame": 748,
+        "kind": "event"
+      },
+      {
+        "frame": 780,
+        "kind": "event"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "monty-hall": {
+    "composition": "MontyHall",
+    "timeline": "src/timeline.json",
+    "output": "renders/beat-cut",
+    "rerender": {
+      "shot": "S03",
+      "before": { "proofNote": "三种情况等可能" }
+    }
+  },
+  "life-stock": {
+    "composition": "LifeStock",
+    "timeline": "src/life-stock/timeline.json",
+    "output": "renders/life-stock",
+    "rerender": {
+      "shot": "S03",
+      "before": { "recoveryLabel": "低位调整" }
+    }
+  },
+  "jensen-huang": {
+    "composition": "JensenHuang",
+    "timeline": "src/life-stock/jensen-huang.json",
+    "output": "renders/jensen-huang",
+    "rerender": {
+      "shot": "S03",
+      "before": { "recoveryLabel": "图形芯片转向" }
+    }
+  }
+}

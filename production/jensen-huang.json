@@ -1,0 +1,31 @@
+{
+  "title": "黄仁勋 · 从洗碗到 AI 计算",
+  "series": "intelligence",
+  "type": "systems",
+  "secondaryTypes": ["humanities"],
+  "sourceMode": "sourced",
+  "sourceDoc": "docs/jensen-huang.md",
+  "question": "这家做游戏显卡的公司，怎样走到 AI 计算？",
+  "intuition": "AI 芯片的突破看起来像突然发生。",
+  "turn": "从产品受挫和图形计算转向 CUDA，再到研究团队用已有显卡训练神经网络。",
+  "payoff": "看到硬件、开发工具和研究者实践怎样在不同阶段接上。",
+  "boundary": "只对所列事件和使用关系负责。K 线指数为叙事示意，不能当作股价或事件因果的量化证据。",
+  "references": {"li-shimin": "把年份、阶段和事件放在同一局部视窗内，高潮用推进加停顿。"},
+  "visual": {
+    "treatment": "market",
+    "layout": "9:16，顶部年份和阶段、中间跟拍 K 线，底部最多回看两个当前窗内事件。",
+    "typography": "Noto Sans SC，年份与当前事件优先。",
+    "colors": "香槟金标阶段和趋势，红色空心上行、绿色实心下行，配合文字提示。"
+  },
+  "audio": {
+    "purpose": "世嘉段收紧视窗并落拍下探；AlexNet 前留白，重拍起镜，停在阶段高点。",
+    "readability": "低谷和高点给观众时间对照，结尾保留复任字幕。"
+  },
+  "comprehension": {"question": "从图形芯片到 AlexNet，片中哪项能力改变了显卡的用途？", "answer": "CUDA 让开发者可以用 GPU 做通用并行计算。AlexNet 是外部研究团队使用 GPU 的实例。"},
+  "shots": {
+    "S01": {"focus": "开场大字和求学时段", "motion": "trend", "meaning": "从结果提出问题，再把年份带回早年经历。"},
+    "S02": {"focus": "创业阶段的当前事件", "motion": "trend", "meaning": "按时间对齐求学、创业和最初的图形产品。"},
+    "S03": {"focus": "世嘉低谷及后续的 CUDA 与 AlexNet 节点", "motion": "compare", "meaning": "用下探、恢复与拉开视窗区分早期危机、工具出现和采用阶段。"},
+    "S04": {"focus": "AI 时代阶段和当前事件", "motion": "trend", "meaning": "继续展现技术与人物节点从游戏走向加速计算的时间关系。"}
+  }
+}

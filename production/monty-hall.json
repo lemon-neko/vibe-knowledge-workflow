@@ -1,0 +1,31 @@
+{
+  "title": "三门问题",
+  "series": "human",
+  "type": "experiment",
+  "secondaryTypes": ["science", "methods"],
+  "sourceMode": "sourced",
+  "sourceDoc": "monty-hall/production.md",
+  "question": "只剩两扇门，换不换？",
+  "intuition": "剩两扇门似乎各有一半机会。",
+  "turn": "主持人知道车在哪里。两个初选错误的世界里，羊门被筛走后换门都会赢。",
+  "payoff": "先问是谁筛掉了选项，再判断剩下的选项是否等可能。",
+  "boundary": "枚举的是车等可能、主持人总开未选羊门并允许换门时的整体胜率。特定开门条件还取决于主持人策略。",
+  "references": {"surprisal": "先让观众选留还是换，揭晓后回到同一个选择。", "luck": "让结论由逐行显示的结果形成。"},
+  "visual": {
+    "treatment": "scientific",
+    "layout": "16:9，中央门和对照表为主，字幕在舞台下方。",
+    "typography": "Noto Sans SC，结果和分数优先。",
+    "colors": "琥珀为初选，青色为可换路径，砖红为输，状态有文字和符号。"
+  },
+  "audio": {
+    "purpose": "同一音乐选段承接提问与证据累积，S04 强拍揭晓。",
+    "readability": "揭晓之后保留完整结论和规则字幕，节拍不缩短结论阅读时间。"
+  },
+  "comprehension": {"question": "哪两种情况换门会赢，为什么？", "answer": "初选左门时，车在中或右门都赢，因为主持人只能开另一扇羊门。"},
+  "shots": {
+    "S01": {"focus": "被打开的羊门", "motion": "branch", "meaning": "先做选择，再观察哪些可选路径被排除。"},
+    "S02": {"focus": "主持人唯一可开的右门", "motion": "compare", "meaning": "同一组门中并置车、初选和可开门，读出主持人的限制。"},
+    "S03": {"focus": "当前正在揭晓的枚举行", "motion": "compare", "meaning": "位置相同，只移动车的位置，让观众比较三种等可能结果。"},
+    "S04": {"focus": "换门胜率的两格", "motion": "aggregate", "meaning": "把两行赢的结果汇总成 2/3，同屏保留规则。"}
+  }
+}

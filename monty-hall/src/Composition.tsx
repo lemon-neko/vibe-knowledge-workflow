@@ -1,15 +1,11 @@
 import {
   AbsoluteFill,
   Audio,
-  Easing,
-  interpolate,
   Sequence,
   staticFile,
   useCurrentFrame,
-  useDelayRender,
 } from "remotion";
-import { useEffect, useState } from "react";
-import "@fontsource-variable/noto-sans-sc";
+import { rise, useFilmFont } from "./motion";
 import timeline from "./timeline.json";
 import "./video.css";
 
@@ -21,14 +17,6 @@ const decisionFrames = music.cues
   .filter(({ kind }) => kind === "win" || kind === "lose")
   .map(({ frame }) => frame);
 const names = ["左门", "中门", "右门"];
-
-function rise(frame: number, start: number, span = 15) {
-  return interpolate(frame, [start, start + span], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-}
 
 function Mark({ kind }: { kind: "car" | "goat" }) {
   if (kind === "car") {
@@ -242,6 +230,7 @@ function Proof({ proofNote }: SampleProps) {
 
 function Result() {
   const frame = useCurrentFrame();
+  const revealBeats = music.beats.filter(({ frame }) => frame >= shots[3].from);
   return (
     <>
       <h1 className="chapter">每次都换，更容易赢车</h1>
@@ -262,7 +251,7 @@ function Result() {
                   {i < win && (
                     <div
                       style={{
-                        transform: `scaleX(${rise(frame, 4 + i * 12, 20)})`,
+                        transform: `scaleX(${rise(frame, revealBeats[i].frame - shots[3].from, 12)})`,
                       }}
                     />
                   )}
@@ -283,28 +272,14 @@ const fontText =
 
 export function MontyHall({ proofNote }: SampleProps) {
   const frame = useCurrentFrame();
-  const { delayRender, continueRender, cancelRender } = useDelayRender();
-  const [fontHandle] = useState(() => delayRender("Load local Chinese font"));
-
-  useEffect(() => {
-    Promise.all(
-      [400, 700, 900].map((weight) =>
-        document.fonts.load(
-          `${weight} 40px "Noto Sans SC Variable"`,
-          fontText + proofNote,
-        ),
-      ),
-    )
-      .then(() => continueRender(fontHandle))
-      .catch(cancelRender);
-  }, [fontHandle, proofNote, continueRender, cancelRender]);
+  useFilmFont(fontText + proofNote);
 
   const caption = captions.find(({ from, to }) => frame >= from && frame < to);
   if (!caption) throw new Error(`Missing caption at frame ${frame}`);
 
   return (
     <AbsoluteFill className="film" lang="zh-CN">
-      <Audio src={staticFile("score.wav")} />
+      <Audio src={staticFile("score-monty-hall.wav")} />
       <div className="film-header">
         <span>VIBE 知识大赏</span>
         <span>概率 / 三门问题</span>

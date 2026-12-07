@@ -1,0 +1,31 @@
+{
+  "title": "林舟的一生",
+  "series": "human",
+  "type": "humanities",
+  "secondaryTypes": [],
+  "sourceMode": "fiction",
+  "sourceDoc": "docs/life-stock-workflow.md",
+  "question": "工作室关门以后，他从哪一步重来？",
+  "intuition": "从生意崩盘走出来需要更大的机会。",
+  "turn": "转折从一块小招牌开始，经邻里介绍逐步恢复。",
+  "payoff": "画册第一页回到小面馆，用物件承接重建和互助。",
+  "boundary": "林舟是原创虚构人物。年龄、事件与人生指数均为叙事设定。",
+  "references": {"suzhou": "把当前年龄和事件放在走势附近，镜头跟着剧情移动。"},
+  "visual": {
+    "treatment": "market",
+    "layout": "9:16，局部年龄窗留在中央，剧情板与字幕分区。",
+    "typography": "Noto Sans SC，突出年龄、转折数字与字幕。",
+    "colors": "红涨、绿跌，配数值和蜡烛轮廓，转折用对照节点提示。"
+  },
+  "audio": {
+    "purpose": "低谷下探卡重拍，恢复前压低配乐并停顿，再跟随节拍上追。",
+    "readability": "正常段落少用强提示，停顿让观众对照上下两个关键节点。"
+  },
+  "comprehension": {"question": "哪一件小事让他的生意重新有了机会？", "answer": "他帮面馆画了招牌，店主又把他介绍给整条街。"},
+  "shots": {
+    "S01": {"focus": "危机预告后的首个年龄节点", "motion": "trend", "meaning": "在开场提出困局，再将时间拨回学画。"},
+    "S02": {"focus": "当前上行蜡烛与事件", "motion": "trend", "meaning": "读出开店、招聘以及拖款出现的顺序。"},
+    "S03": {"focus": "低谷和其后逐段上追的蜡烛", "motion": "compare", "meaning": "先比较峰值与回撤，再表现小项目逐步累积。"},
+    "S04": {"focus": "晚年节点和画册", "motion": "trend", "meaning": "曲线走完后回到面馆图景，回答开场关乎重来的问题。"}
+  }
+}

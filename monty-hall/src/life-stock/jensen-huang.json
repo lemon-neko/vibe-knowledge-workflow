@@ -1,0 +1,436 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 900,
+  "presentation": "market",
+  "subject": {
+    "name": "黄仁勋",
+    "fictional": false,
+    "heading": "创业轨迹",
+    "birthYear": 1963
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "from": 0,
+      "to": 126,
+      "label": "在美国求学",
+      "shortLabel": "求学"
+    },
+    {
+      "id": "S02",
+      "from": 126,
+      "to": 317,
+      "label": "押注个人电脑",
+      "shortLabel": "创业"
+    },
+    {
+      "id": "S03",
+      "from": 317,
+      "to": 636,
+      "label": "从 3D 转向并行计算",
+      "shortLabel": "转向"
+    },
+    {
+      "id": "S04",
+      "from": 636,
+      "to": 900,
+      "label": "进入 AI 时代",
+      "shortLabel": "AI 时代"
+    }
+  ],
+  "captions": [
+    {
+      "from": 0,
+      "to": 62,
+      "age": 0,
+      "close": 100,
+      "high": 103,
+      "low": 97,
+      "title": "从洗碗工到 AI 芯片",
+      "text": "黄仁勋，1963 年出生于台湾。",
+      "factId": "H01"
+    },
+    {
+      "from": 62,
+      "to": 94,
+      "age": 10,
+      "close": 93,
+      "high": 102,
+      "low": 87,
+      "title": "童年赴美求学",
+      "text": "赴美后，在肯塔基寄宿求学。",
+      "factId": "H02",
+      "timeLabel": "童年"
+    },
+    {
+      "from": 94,
+      "to": 126,
+      "age": 15,
+      "close": 99,
+      "high": 103,
+      "low": 90,
+      "title": "在餐厅洗碗",
+      "text": "15 岁在 Denny’s 洗碗。",
+      "factId": "H03"
+    },
+    {
+      "from": 126,
+      "to": 158,
+      "age": 21,
+      "close": 115,
+      "high": 121,
+      "low": 96,
+      "title": "电气工程毕业",
+      "text": "从俄勒冈州立大学毕业。",
+      "factId": "H04"
+    },
+    {
+      "from": 158,
+      "to": 206,
+      "age": 29,
+      "close": 131,
+      "high": 138,
+      "low": 109,
+      "title": "工作时读完硕士",
+      "text": "做芯片设计期间，拿到斯坦福硕士。",
+      "factId": "H05"
+    },
+    {
+      "from": 206,
+      "to": 254,
+      "age": 30,
+      "close": 153,
+      "high": 160,
+      "low": 125,
+      "title": "三人创办 NVIDIA",
+      "text": "在 Denny’s 筹划 3D 芯片。",
+      "factId": "H06"
+    },
+    {
+      "from": 254,
+      "to": 317,
+      "age": 32,
+      "close": 167,
+      "high": 175,
+      "low": 148,
+      "title": "推出首款芯片 NV1",
+      "text": "把 2D、3D 图形和音频放进同一处理器。",
+      "factId": "H07"
+    },
+    {
+      "from": 317,
+      "to": 380,
+      "age": 33,
+      "close": 48,
+      "high": 173,
+      "low": 35,
+      "title": "世嘉项目受挫",
+      "text": "黄仁勋请求退出项目，世嘉仍伸出援手。",
+      "factId": "H08",
+      "timeLabel": "创业初期"
+    },
+    {
+      "from": 380,
+      "to": 412,
+      "age": 34,
+      "close": 76,
+      "high": 88,
+      "low": 41,
+      "title": "RIVA 128 救场",
+      "text": "转向 Direct3D，扭转困局。",
+      "factId": "H09"
+    },
+    {
+      "from": 412,
+      "to": 444,
+      "age": 36,
+      "close": 114,
+      "high": 125,
+      "low": 71,
+      "title": "推出 GeForce 256",
+      "text": "把更多图形运算搬进显卡。",
+      "factId": "H10"
+    },
+    {
+      "from": 444,
+      "to": 509,
+      "age": 43,
+      "close": 134,
+      "high": 141,
+      "low": 106,
+      "title": "CUDA 打开 GPU",
+      "text": "让开发者用显卡做通用并行计算。",
+      "factId": "H11"
+    },
+    {
+      "from": 509,
+      "to": 572,
+      "age": 49,
+      "close": 184,
+      "high": 195,
+      "low": 123,
+      "title": "两块显卡跑出突破",
+      "text": "研究团队用两块 GTX 580 训练 AlexNet。",
+      "factId": "H12"
+    },
+    {
+      "from": 572,
+      "to": 636,
+      "age": 53,
+      "close": 202,
+      "high": 211,
+      "low": 175,
+      "title": "送出首台 DGX-1",
+      "text": "黄仁勋把首台 DGX-1 交给 OpenAI。",
+      "factId": "H13"
+    },
+    {
+      "from": 636,
+      "to": 700,
+      "age": 55,
+      "close": 211,
+      "high": 222,
+      "low": 193,
+      "title": "RTX 进入游戏",
+      "text": "GeForce RTX 把实时光线追踪带进游戏。",
+      "factId": "H14"
+    },
+    {
+      "from": 700,
+      "to": 748,
+      "age": 59,
+      "close": 226,
+      "high": 236,
+      "low": 203,
+      "title": "发布 Hopper 和 H100",
+      "text": "H100 面向数据中心和 AI 计算。",
+      "factId": "H15"
+    },
+    {
+      "from": 748,
+      "to": 780,
+      "age": 61,
+      "close": 251,
+      "high": 259,
+      "low": 218,
+      "title": "发布 Blackwell",
+      "text": "面向生成式 AI 的计算平台。",
+      "factId": "H16"
+    },
+    {
+      "from": 780,
+      "to": 900,
+      "age": 63,
+      "close": 238,
+      "high": 258,
+      "low": 218,
+      "title": "重返英伟达",
+      "text": "2026 年 11 月辞任后，董事会恢复其 CEO 职务。",
+      "factId": "H17"
+    }
+  ],
+  "music": {
+    "startSeconds": 0,
+    "beats": [
+      {
+        "frame": 62,
+        "sourceSeconds": 2.065306,
+        "label": "童年赴美求学"
+      },
+      {
+        "frame": 94,
+        "sourceSeconds": 3.146667,
+        "label": "在餐厅洗碗"
+      },
+      {
+        "frame": 126,
+        "sourceSeconds": 4.200454,
+        "label": "电气工程毕业"
+      },
+      {
+        "frame": 158,
+        "sourceSeconds": 5.269333,
+        "label": "工作时读完硕士"
+      },
+      {
+        "frame": 206,
+        "sourceSeconds": 6.864399,
+        "label": "三人创办 NVIDIA"
+      },
+      {
+        "frame": 254,
+        "sourceSeconds": 8.458667,
+        "label": "推出首款芯片 NV1"
+      },
+      {
+        "frame": 302,
+        "sourceSeconds": 10.058667,
+        "label": "低谷·收紧镜头"
+      },
+      {
+        "frame": 317,
+        "sourceSeconds": 10.575964,
+        "label": "世嘉项目受挫"
+      },
+      {
+        "frame": 332,
+        "sourceSeconds": 11.077333,
+        "label": "低谷·触底"
+      },
+      {
+        "frame": 349,
+        "sourceSeconds": 11.648,
+        "label": "低谷·松开镜头"
+      },
+      {
+        "frame": 380,
+        "sourceSeconds": 12.681179,
+        "label": "RIVA 128 救场"
+      },
+      {
+        "frame": 412,
+        "sourceSeconds": 13.738667,
+        "label": "推出 GeForce 256"
+      },
+      {
+        "frame": 444,
+        "sourceSeconds": 14.806349,
+        "label": "CUDA 打开 GPU"
+      },
+      {
+        "frame": 493,
+        "sourceSeconds": 16.421333,
+        "label": "高潮·向前追"
+      },
+      {
+        "frame": 509,
+        "sourceSeconds": 16.97,
+        "label": "两块显卡跑出突破"
+      },
+      {
+        "frame": 525,
+        "sourceSeconds": 17.490249,
+        "label": "高潮·越过旧高"
+      },
+      {
+        "frame": 541,
+        "sourceSeconds": 18.032,
+        "label": "高潮·松开镜头"
+      },
+      {
+        "frame": 572,
+        "sourceSeconds": 19.056689,
+        "label": "送出首台 DGX-1"
+      },
+      {
+        "frame": 636,
+        "sourceSeconds": 21.201814,
+        "label": "RTX 进入游戏"
+      },
+      {
+        "frame": 700,
+        "sourceSeconds": 23.327438,
+        "label": "发布 Hopper 和 H100"
+      },
+      {
+        "frame": 748,
+        "sourceSeconds": 24.938667,
+        "label": "发布 Blackwell"
+      },
+      {
+        "frame": 780,
+        "sourceSeconds": 25.99093,
+        "label": "重返英伟达"
+      }
+    ],
+    "cues": [
+      {
+        "frame": 62,
+        "kind": "event"
+      },
+      {
+        "frame": 94,
+        "kind": "event"
+      },
+      {
+        "frame": 126,
+        "kind": "event"
+      },
+      {
+        "frame": 158,
+        "kind": "event"
+      },
+      {
+        "frame": 206,
+        "kind": "event"
+      },
+      {
+        "frame": 254,
+        "kind": "event"
+      },
+      {
+        "frame": 317,
+        "kind": "event",
+        "accent": {
+          "label": "濒临破产",
+          "leadFrames": 0,
+          "riseFrames": 15,
+          "holdFrames": 17,
+          "referenceAge": 32,
+          "camera": "push",
+          "sign": "SEGA",
+          "prepareFrame": 302
+        }
+      },
+      {
+        "frame": 380,
+        "kind": "event"
+      },
+      {
+        "frame": 412,
+        "kind": "event"
+      },
+      {
+        "frame": 444,
+        "kind": "event"
+      },
+      {
+        "frame": 509,
+        "kind": "event",
+        "accent": {
+          "label": "GPU 进入深度学习",
+          "leadFrames": 8,
+          "riseFrames": 16,
+          "holdFrames": 16,
+          "referenceAge": 33,
+          "duckDb": -8,
+          "camera": "pull",
+          "sign": "AlexNet",
+          "prepareFrame": 493
+        }
+      },
+      {
+        "frame": 572,
+        "kind": "event"
+      },
+      {
+        "frame": 636,
+        "kind": "event"
+      },
+      {
+        "frame": 700,
+        "kind": "event"
+      },
+      {
+        "frame": 748,
+        "kind": "event"
+      },
+      {
+        "frame": 780,
+        "kind": "event"
+      }
+    ]
+  }
+}

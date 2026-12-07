@@ -1,0 +1,59 @@
+{
+  "types": {
+    "science": {"name": "数学与科学原理", "sequence": "现象 → 固定初始条件 → 逐步推演或重复实验 → 规律及适用范围"},
+    "experiment": {"name": "认知实验与反常识", "sequence": "让观众预测 → 留出作答时间 → 揭晓反差 → 解释并回问"},
+    "humanities": {"name": "人文、心理与哲学", "sequence": "具体处境 → 情绪或参照冲突 → 揭示机制或提出论证 → 返回真实处境"},
+    "methods": {"name": "思维模型与方法论", "sequence": "给一个决策 → 对比两种做法 → 提炼规则 → 给迁移例与失败条件"},
+    "systems": {"name": "技术机制与系统演化", "sequence": "可见的反差 → 拆解结构 → 跟一份数据或一个事件 → 说明边界与演化"}
+  },
+  "series": {
+    "intelligence": {"name": "解构智能", "priority": 1, "topics": ["第一个 Token 怎样产生", "GPU 为什么适合大模型", "Agent 在循环什么", "为什么大模型需要 Harness"], "targetMinutes": [2, 8]},
+    "human": {"name": "人类使用说明书", "priority": 2, "topics": ["为什么越想努力越容易逃避", "评价体系怎样改变行为", "为什么知道道理却难以行动", "为什么闲下来反而焦虑"], "targetMinutes": [2, 5]},
+    "era": {"name": "时代观察者", "priority": 3, "topics": ["技术普及后什么构成壁垒", "为什么 AI 时代流行一人公司", "知识廉价后学习还有什么意义", "生产力增长后人们在竞争什么"], "targetMinutes": [5, 20]}
+  },
+  "treatments": {
+    "scientific": "黑金科学主义：暗底分层，结构和强调色分工，适合数学、宇宙与抽象理论。",
+    "swiss": "瑞士平面：网格和字号组织统计、经济与社会数据。",
+    "blueprint": "工程蓝图：用模块轮廓、接口和信号颜色讲清系统。",
+    "line-art": "极简线稿：用人物动作、距离与参照对照心理和决策。",
+    "ink": "东方水墨：用留白、空间层叠和墨色表现历史与思想。",
+    "museum": "复古博物志：用实体标本、标注和尺度解释科学史与自然。",
+    "surreal": "超现实艺术：用两套视觉世界区分体验、假设与论证。",
+    "spatial": "三维空间解构：用层级、剖切和视角变化呈现结构。",
+    "market": "行情图：按年份跟随局部走势、把事件贴在节点上，注明指数为叙事示意。"
+  },
+  "motions": {
+    "aggregate": "聚合，局部形成整体",
+    "branch": "分叉，决策或概率路径",
+    "trend": "曲线生成，趋势及演化",
+    "disassemble": "拆解，系统组成与机制",
+    "zoom-out": "拉远，微观到宏观",
+    "morph": "变形，概念之间的关系",
+    "flow": "流动，信息传递或因果链",
+    "decay": "消失，损失或衰减",
+    "compare": "并列，控制变量或参照差异",
+    "loop": "循环，反馈或重复"
+  },
+  "rubric": {
+    "accuracy": {"name": "知识准确性", "weight": 20},
+    "conflict": {"name": "选题与认知冲突", "weight": 15},
+    "narrative": {"name": "叙事逻辑", "weight": 20},
+    "explanation": {"name": "视觉解释能力", "weight": 15},
+    "art": {"name": "美术与审美", "weight": 10},
+    "sound": {"name": "音画节奏", "weight": 10},
+    "insight": {"name": "思想与情绪价值", "weight": 10}
+  },
+  "sampleChecks": ["facts", "captions", "picture", "timing", "motion", "comprehension"],
+  "references": {
+    "surprisal": {"title": "信息论·惊奇之学", "url": "https://www.douyin.com/video/7690337875291950345", "principle": "先给可参与的问题，揭晓后再引入理论，结尾返回开场。"},
+    "luck": {"title": "运气的形状", "url": "https://www.douyin.com/video/7690344836800913785", "principle": "展示分布如何由一次次实验形成，并标明模拟和理论的区别。"},
+    "silver-medal": {"title": "银牌的眼泪", "principle": "先让观众感知参照差异，再回到日常处境，保留群体规律的限制。"},
+    "surprise": {"title": "意外", "url": "https://navxd.com/prompt-template-library/showcase/vibe-surprise", "principle": "用重复到差异的画面转折承接主题，提醒观众类比的边界。"},
+    "dream": {"title": "你怎么证明此刻不是梦？", "principle": "通过美术世界变化区分感受与客观论证。"},
+    "beacons": {"title": "唐朝的烽火", "principle": "把时间和空间一起还原，用传播过程解释古代通信。"},
+    "alignment": {"title": "13 亿赢 1750 亿，GPT 怎样学会聊天", "url": "https://www.douyin.com/video/7710202690717879595", "principle": "从评估结果的反差引出机制，同时保留具体评估条件。"},
+    "method": {"title": "刷分的捷径", "url": "https://www.bilibili.com/video/BV1cvpF6fEoc/", "principle": "把一个工具带到真实选择中，让观众知道何时适用。"},
+    "suzhou": {"title": "未来无法预测，你拥有无限可能", "url": "https://www.douyin.com/video/7699441817096861375", "principle": "把历史事件钉在当前走势附近，强化时间位置。"},
+    "li-shimin": {"title": "龙凤之姿，天日之表。李世民！", "url": "https://www.douyin.com/video/7699037304321828345", "principle": "年份、阶段和当前事件同屏，局部窗口跟拍关键转折。"}
+  }
+}
