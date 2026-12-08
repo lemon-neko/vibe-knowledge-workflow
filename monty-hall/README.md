@@ -1,12 +1,14 @@
-# 三门问题 · 30 秒样片
+# 共用渲染工程
 
-[制作单](production.md)记录事实出处、讲解目标、分镜和音画设计。[`src/timeline.json`](src/timeline.json)是镜头、字幕与节奏的共同时间轴。图形是随帧号计算的 SVG/HTML，混音采样率为 48 kHz。
+此目录为知识动画和人物时间线提供同一套预览、逐帧渲染、局部重渲和合成命令。画面由整数帧驱动，字幕与拍点来自同一份时间轴。
 
-本目录同时作为共用渲染工程。默认命令导出《三门问题》，加入 `-- --film life-stock` 可预览、导出[人生 K 线样片](../docs/life-stock-workflow.md)。
+## 本地运行
 
-## 本地复现
+需要 Node.js 22.13+（22 系列）或 24+、Python 3 和 Chrome。Remotion 提供渲染器与 FFmpeg/ffprobe，中文字体由项目依赖提供。
 
-从仓库根目录开始。需要 Node.js 22.13+（22 系列）或 24+、Python 3 和 Chrome。Remotion 提供渲染器及 FFmpeg/ffprobe，字体由项目依赖提供。默认配乐是[霓虹兔的《Vibe知识大赏》](https://music.163.com/song?id=3446372562)。把本地音频放到 `music/assets/3446372562.mp3`，也可以将 `VIBE_BGM` 设为同一音频文件的路径。渲染前会核对音源与分镜节拍所依据的文件摘要。
+按[音源配置](../music/default.json)准备对应的本地音频。将它放到仓库根目录的 `music/assets/3446372562.mp3`，或将 `VIBE_BGM` 设为同一音频的本机路径。渲染前会核对音源与拍点记录所依据的文件摘要。
+
+从仓库根目录运行以下命令。
 
 ```sh
 cd monty-hall
@@ -17,19 +19,14 @@ npm run review
 npm run render
 ```
 
-如果机器上已有 Chrome，可设置 `VIBE_CHROME` 为浏览器可执行文件的路径。需要拖动时间轴时，运行 `npm run prep` 后再运行 `npm run dev`。
+预览和渲染默认使用内置样片。可从[作品登记](src/films.json)复制作品 ID，并在命令后加 `-- --film <作品ID>` 选择其他作品。指定本机 Chrome 可设置 `VIBE_CHROME` 为其可执行文件路径。使用 Remotion Studio 时，先运行 `npm run prep` 准备配乐和字幕，再运行 `npm run dev` 打开时间轴。
 
-导出后可按[样片审核流程](../docs/production-workflow.md#制作命令与质量门槛)生成七项评分和样片审核记录。
+## 渲染与验收
 
-## 渲染产物
+各作品的输出目录以[作品登记](src/films.json)的 `output` 字段为准。
 
-- `renders/beat-cut/monty-hall.mp4` 为 1920×1080、30 fps 的卡点成片，含内嵌中文字幕和所选配乐。
-- `renders/beat-cut/monty-hall.srt` 为同一时间轴导出的字幕文件。
-- `renders/beat-cut/final-*.png` 从卡点成片实际解码，用于检查关键画面和分段接缝。
-- `renders/beat-cut/verification.json` 记录节拍、乱序抽帧检查、局部重渲、接缝帧和文件摘要。
+- `review-*.png` 是预览帧，`final-*.png` 从合成视频解码，用于复查关键画面与接缝。
+- MP4 含画内字幕和配乐，SRT 从同一时间轴导出。
+- `verification.json` 记录拍点、乱序抽帧一致性、分段接缝与文件摘要。
 
-完整实测先导出四个无声镜头，再修改 S03 的概率标签并重渲其 360 帧。FFmpeg 复用其余三段，合成统一配乐。验证程序对照成片与源分段的首尾帧，并检查成片的全程解码。
-
-## 原版样片记录
-
-2026-12-06 使用 Remotion 4.0.548 和 Chrome 158 导出的原版采用合成配乐。30 秒成片的三个接缝与各自源分段一致。[原版的复现步骤与源码](https://github.com/lemon-neko/vibe-knowledge-workflow/tree/e543f4b3b4063dc9a1de0b051c98f5c4bbd55e4f/monty-hall)
+完整渲染后，可在渲染命令后加 `-- --film <作品ID> --shot <镜头ID>` 重做单镜并重新合成。全局样式、镜头时长或跨镜状态变更时，应扩大重渲范围并检查接缝。按[样片审核流程](../docs/production-workflow.md#制作命令与质量门槛)核对 30 秒样片，审核通过后再扩片。
