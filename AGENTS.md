@@ -1,4 +1,6 @@
-# 知识视频制作约定
+# Motion 创作工坊约定
+
+新增或修改动效时，按 [Motion 架构](docs/motion-architecture.md)说明动作要解决的表达问题，先在 `monty-hall/src/lab/` 做可独立逐帧查看的实验，再接入作品。把通过成片验证、可接收显式参数的动作沉淀到 `monty-hall/src/motion/`。记录实验入口、动效边界和作品调用位置。
 
 收到自然语言选题时，从 [制作体系](docs/production-workflow.md) 和 [内容目录](production/catalog.json) 开始。用 [作品库](docs/creative-references.md) 选择参考并记录借鉴的讲法。
 

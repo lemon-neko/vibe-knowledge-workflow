@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
-import { rise, useFilmFont } from "../motion";
-import { ageWindow, mix, scoreWindow, turnProgress } from "./camera";
+import { useFilmFont } from "../film-font";
+import { rise } from "../motion/curves";
+import { mix } from "../motion/presets";
+import { ageWindow, scoreWindow, turnProgress } from "./camera";
 import { colorOf, down, LocalChart } from "./LocalChart";
 import "./life-stock.css";
 

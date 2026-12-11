@@ -1,8 +1,4 @@
-export const mix = (from: number, to: number, amount: number) =>
-  from + (to - from) * amount;
-
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
+import { clamp, mix } from "../motion/presets";
 
 export function turnProgress(
   elapsed: number,

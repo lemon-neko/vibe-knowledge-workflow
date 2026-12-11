@@ -1,7 +1,7 @@
 {
   "name": "vibe-video-studio",
   "version": "1.0.0",
-  "description": "Frame-driven knowledge videos and biography charts",
+  "description": "Motion studies and frame-driven films",
   "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
@@ -26,6 +26,7 @@
   },
   "scripts": {
     "dev": "remotion studio",
+    "lab:render": "remotion render src/index.ts",
     "plan": "node scripts/production.mjs",
     "quality": "node scripts/production.mjs --quality",
     "prep": "python3 scripts/prepare.py",

@@ -5,7 +5,8 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import { rise, useFilmFont } from "./motion";
+import { useFilmFont } from "./film-font";
+import { rise } from "./motion/curves";
 import timeline from "./timeline.json";
 import "./video.css";
 

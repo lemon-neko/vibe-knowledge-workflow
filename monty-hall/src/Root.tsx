@@ -1,5 +1,6 @@
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
 import { MontyHall } from "./Composition";
+import { motionStudies } from "./lab/Studies";
 import { createLifeStock } from "./life-stock/Composition";
 import knowledge from "./timeline.json";
 import biography from "./life-stock/timeline.json";
@@ -35,5 +36,18 @@ export const RemotionRoot = () => (
       width={jensen.width}
       height={jensen.height}
     />
+    <Folder name="Motion-Lab">
+      {motionStudies.map(({ id, component }) => (
+        <Composition
+          key={id}
+          id={id}
+          component={component}
+          durationInFrames={252}
+          fps={60}
+          width={720}
+          height={960}
+        />
+      ))}
+    </Folder>
   </>
 );

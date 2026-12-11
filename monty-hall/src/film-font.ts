@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
-import { Easing, interpolate, useDelayRender } from "remotion";
+import { useDelayRender } from "remotion";
 import "@fontsource-variable/noto-sans-sc";
-
-export function rise(frame: number, start: number, span = 15) {
-  return interpolate(frame, [start, start + span], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-}
 
 export function useFilmFont(characters: string) {
   const { delayRender, continueRender, cancelRender } = useDelayRender();

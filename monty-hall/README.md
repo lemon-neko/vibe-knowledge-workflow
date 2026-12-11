@@ -1,6 +1,6 @@
 # 共用渲染工程
 
-此目录为知识动画和人物时间线提供同一套预览、逐帧渲染、局部重渲和合成命令。画面由整数帧驱动，字幕与拍点来自同一份时间轴。
+此目录为动效实验、知识动画和人物时间线提供同一套预览、逐帧渲染、局部重渲和合成命令。画面由整数帧驱动，字幕与拍点来自同一份时间轴。
 
 ## 本地运行
 
@@ -19,7 +19,19 @@ npm run review
 npm run render
 ```
 
-预览和渲染默认使用内置样片。可从[作品登记](src/films.json)复制作品 ID，并在命令后加 `-- --film <作品ID>` 选择其他作品。指定本机 Chrome 可设置 `VIBE_CHROME` 为其可执行文件路径。使用 Remotion Studio 时，先运行 `npm run prep` 准备配乐和字幕，再运行 `npm run dev` 打开时间轴。
+预览和渲染默认使用内置样片。可从[作品登记](src/films.json)复制作品 ID，并在命令后加 `-- --film <作品ID>` 选择其他作品。指定本机 Chrome 可设置 `VIBE_CHROME` 为其可执行文件路径。在 Remotion Studio 预览带音乐的作品前，先运行 `npm run prep` 准备配乐和字幕。
+
+## 动效实验
+
+在当前目录运行 `npm run dev`，展开 **Motion-Lab**。实验可独立查看和渲染，无需准备配乐。要导出实验，可运行：
+
+```sh
+npm run lab:render -- MotionStableCamera renders/motion-lab/stable-camera.mp4
+npm run lab:render -- MotionBeatImpact renders/motion-lab/beat-impact.mp4
+npm run lab:render -- MotionCaptionHandoff renders/motion-lab/caption-handoff.mp4
+```
+
+如果要使用本机 Chrome，给动效导出命令加 `--browser-executable="<Chrome 的可执行文件路径>"`。使用 Node.js 22.13 或更新版本，可运行 `node --experimental-strip-types --test scripts/motion.test.mjs` 检查动效的时序与边界。
 
 ## 渲染与验收
 
