@@ -8,12 +8,20 @@ export const mechanisms = [
   ["MotionWave", "传播", "观察距离带来的时间差", "Propagation"],
   ["MotionLayers", "分层", "从重叠轮廓中辨认结构", "Separation"],
 ] as const;
+export const palette=["#d6ff65","#ff8158","#99baff","#55ead7","#ffb774"];
+export const cues=[
+ [[12,"螺旋"],[116,"归位"],[208,"成阵"]],
+ [[10,"源点"],[121,"分流"],[236,"抵达"]],
+ [[65,"选行"],[128,"选列"],[181,"交点"]],
+ [[12,"激发"],[101,"扩散"],[212,"覆盖"]],
+ [[12,"堆叠"],[104,"展开"],[201,"剖面"]]
+] as const;
 export const defaults = { count: 9, spread: 100, accent: "#c2fa77" };
 export function scene(index: number) {
   return function Mechanism({
     count = 9,
     spread = 100,
-    accent = defaults.accent,
+    accent = palette[index],
   }: Partial<typeof defaults> = {}) {
     const frame = useCurrentFrame();
     const n = Math.max(3, Math.min(13, Math.round(count)));
@@ -27,7 +35,7 @@ export function scene(index: number) {
     return (
       <AbsoluteFill
         style={{
-          background: "radial-gradient(ellipse at 55% 45%,#232b2c,#0e1114 73%)",
+          background: "radial-gradient(ellipse at 55% 45%,#19222b,#080d13 73%)",
           color: white,
           fontFamily: "Arial,sans-serif",
         }}
@@ -35,15 +43,15 @@ export function scene(index: number) {
         <svg viewBox="0 0 720 960">
           <defs>
             <pattern
-              id="dots"
+              id={"dots"+index}
               width="24"
               height="24"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="12" cy="12" r="1.3" fill="#ffffff28" />
+              <circle cx="12" cy="12" r="1.3" fill="#ffffff14" />
             </pattern>
           </defs>
-          <rect width="720" height="960" fill="url(#dots)" />
+          <rect width="720" height="960" fill={"url(#dots"+index+")"} />
           <g
             fontFamily="monospace"
             fontSize="18"
@@ -63,12 +71,14 @@ export function scene(index: number) {
           <g transform="translate(360 490)">
             {index === 4
               ? range.map((i) => {
-                  const y = (i - mid) * pitch * 0.83 * progress;
+                  const focus=i===Math.floor(mid);
+                  const shift=glide(frame,104,187);
+                  const y=(i-mid)*pitch*(.08+.62*progress)+Math.sign(i-Math.floor(mid))*33*shift;
                   return (
                     <g
                       key={i}
                       transform={
-                        "translate(0 " + y + ") scale(.92 .39) rotate(45)"
+                        "translate("+(focus?54*shift:0)+" " + y + ") scale(.92 .35) rotate("+(45-9*progress)+")"
                       }
                     >
                       <rect
@@ -86,8 +96,9 @@ export function scene(index: number) {
                         r="86"
                         fill="none"
                         stroke="#090e13"
-                        strokeWidth="16"
+                        strokeWidth="10"
                       />
+                      {[110,143].map(r=><rect key={r} x={-r} y={-r} width={2*r} height={2*r} rx="14" fill="none" stroke={focus?"#101318":accent} opacity=".6" strokeWidth="2"/>)} 
                     </g>
                   );
                 })
@@ -99,12 +110,14 @@ export function scene(index: number) {
                       <g key={i}>
                         <path
                           d={"M-245 0 C0 0 0 " + y + " 245 " + y}
-                          stroke="#606969"
+                          stroke="#465058"
                           fill="none"
                           strokeWidth="2"
                         />
                         <circle
-                          cx={245 * (t ** 3 - (1 - t) ** 3)}
+                          cx="245" cy={y} r="9" fill={t>.99?accent:"#111a22"} stroke={accent} strokeWidth="2"/>
+                        <path d={"M-245 0 C0 0 0 "+y+" 245 "+y} fill="none" stroke={i%2?white:accent} pathLength="1" strokeDasharray="1 1" strokeDashoffset={1-t} opacity=".65" strokeWidth="3"/>
+                        <circle cx={245 * (t ** 3 - (1 - t) ** 3)}
                           cy={y * t * t * (3 - 2 * t)}
                           r="11"
                           fill={i % 2 ? white : accent}
@@ -115,7 +128,7 @@ export function scene(index: number) {
                 : range.flatMap((i) =>
                     range.map((j) => {
                       const k = i * n + j,
-                        a = k * 2.39996,
+                        a = k * 2.39996 + frame*.011,
                         r = radius * Math.sqrt((k + 1) / (n * n));
                       const t = glide(
                         frame,
@@ -126,8 +139,8 @@ export function scene(index: number) {
                         y = (j - mid) * pitch;
                       const wave = glide(
                         frame,
-                        Math.hypot(i, j) * 8,
-                        Math.hypot(i, j) * 8 + 64,
+                        Math.hypot(i, j)*98/(n-1),
+                        Math.hypot(i, j)*98/(n-1)+64,
                       );
                       const row = j === Math.floor(mid),
                         col = i === Math.floor(n * 0.68);
@@ -136,9 +149,9 @@ export function scene(index: number) {
                           ? row && col
                             ? glide(frame, 131, 181)
                             : row
-                              ? glide(frame, 20, 88) * 0.62
+                              ? glide(frame, 10+45*i/n, 40+45*i/n) * 0.62
                               : col
-                                ? glide(frame, 83, 141) * 0.62
+                                ? glide(frame, 75+38*j/n, 104+38*j/n) * 0.62
                                 : 0
                           : index === 3
                             ? wave
@@ -154,11 +167,12 @@ export function scene(index: number) {
                             ")"
                           }
                         >
-                          <circle
+                          {index===0&&<path d={`M0 0l${Math.sin(a)*r*.18*(1-t)} ${-Math.cos(a)*r*.18*(1-t)}`} stroke={k%4?white:accent} opacity=".5" strokeWidth={pitch*.045}/>}
+                          {index===2?<rect x={-.35*pitch} y={-.35*pitch} width={pitch*.7} height={pitch*.7} rx={pitch*.1} fill={row&&col?accent:white} opacity={.09+.9*intensity}/>:<circle
                             r={pitch * (0.12 + 0.21 * intensity)}
                             fill={index === 0 && k % 4 ? white : accent}
                             opacity={0.22 + 0.78 * intensity}
-                          />
+                          />}
                           {index === 3 && wave > 0 && wave < 1 && (
                             <circle
                               r={pitch * wave}

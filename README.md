@@ -12,6 +12,23 @@
 
 知识科普、人物志和数据叙事是工坊的首批创作方向。知识事实有出处，图形解释过程，镜头引导视线，声音为转折和停顿提供时机。
 
+## 动态样片 · 谁在向右走？
+
+下载 [wave.html](monty-hall/studio/wave.html) 后用浏览器打开。无需安装依赖。18 秒竖屏机制实验，默认静音，点击「开启声音」试听合成音效。六个段落可跳转。此实验不占用正式栏目选题。
+
+画面用离散采样的正弦波说明相位差。第 13 列的横坐标固定，先观察它，再比较同步运动和相邻列延迟两帧的运动。由同步切换至延迟的过渡段会插值，示意图不模拟材料动力学。
+
+在 `monty-hall` 安装依赖后可以检查画面数据并渲染。最后一步需要本机 FFmpeg。
+
+```sh
+node scripts/wave-check.mjs
+node scripts/wave-audio.mjs
+npm run lab:render -- WaveProof renders/wave-silent.mp4
+ffmpeg -i renders/wave-silent.mp4 -i renders/wave-score.wav -c:v copy -c:a aac -shortest renders/wave-proof.mp4
+```
+
+修改 `src/lab/wave-frame.js` 时，同步替换离线页内的 wave 函数。检查脚本会比对两份函数，验证 540 帧的坐标和相位。工作台里五个参数实验各带三个关键帧按钮，可直接暂停查看。
+
 ## 本地动效工作台
 
 在 `monty-hall` 运行 `npm ci` 和 `npm run studio`，打开 `studio/index.html`。修改源码后重新构建并刷新。工作台复用 Remotion 实验组件，无需配乐。用 `npm run studio:test` 检查八项实验的抽帧稳定性。

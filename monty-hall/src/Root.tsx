@@ -1,3 +1,4 @@
+import { WaveProof } from "./lab/WaveProof";
 import { Composition, Folder } from "remotion";
 import { MontyHall } from "./Composition";
 import { motionStudies } from "./lab/Studies";
@@ -37,6 +38,7 @@ export const RemotionRoot = () => (
       height={jensen.height}
     />
     <Folder name="Motion-Lab">
+      <Composition id="WaveProof" component={WaveProof} width={720} height={1280} fps={30} durationInFrames={540} />
       {motionStudies.map(({ id, component }) => (
         <Composition
           key={id}

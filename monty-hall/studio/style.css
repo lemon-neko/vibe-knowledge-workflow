@@ -181,3 +181,8 @@ article {
     padding: 8px;
   }
 }
+
+.marks{display:flex;gap:6px;margin:16px 0}
+.marks button{flex:1;padding:9px 4px}
+.marks small{margin-top:4px}
+@media(max-width:750px){header{flex-wrap:wrap}header button{font-size:12px;padding:6px}strong{font-size:13px}}

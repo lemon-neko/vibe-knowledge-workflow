@@ -1,8 +1,12 @@
+
+function Screening(){
+ return <iframe title="谁在向右走？" src="./wave.html" style={{border:0,width:"100%",height:"calc(100dvh - 70px)"}}/>
+}
 import React, { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Player, Thumbnail } from "@remotion/player";
 import { motionStudies } from "../src/lab/Studies";
-import { defaults, mechanisms } from "../src/lab/Mechanisms";
+import { defaults, mechanisms, palette, cues } from "../src/lab/Mechanisms";
 import films from "../src/films.json";
 import "./style.css";
 const titles = [
@@ -18,14 +22,16 @@ const config = {
   fps: 60,
 };
 function Lab() {
-  const [index, select] = useState(0),
+  const [screen,screening]=useState(false);
+ const [index, select] = useState(0),
     [projects, show] = useState(false);
   const [params, set] = useState({}),
     [message, tell] = useState("");
   const player = useRef(null);
   const { id, component } = motionStudies[index];
   const editable = index < mechanisms.length;
-  const values = params[id] ?? defaults;
+  const base={...defaults,accent:palette[index]??defaults.accent};
+ const values=params[id]??base;
   const change = (v) => {
     set({ ...params, [id]: v });
     tell("");
@@ -51,7 +57,7 @@ function Lab() {
         const v = JSON.parse(localStorage.getItem(id));
         if (!v) return tell("还未保存版本");
         if (
-          !Number.isInteger(v.count) ||
+          !Number.isInteger(v.count) || v.count<3 || v.count>13 || v.spread<60 || v.spread>120 || typeof v.accent!=="string" ||
           !Number.isInteger(v.spread) ||
           !/^#[0-9a-f]{6}$/i.test(v.accent)
         )
@@ -66,15 +72,15 @@ function Lab() {
     <>
       <header>
         <strong>◢ Motion Foundry</strong>
-        <button className={!projects ? "on" : ""} onClick={() => show(false)}>
+        <button className={!screen&&!projects ? "on" : ""} onClick={() => {screening(false);show(false)}}>
           动效实验室
         </button>
-        <button className={projects ? "on" : ""} onClick={() => show(true)}>
+        <button className={!screen&&projects ? "on" : ""} onClick={() => {screening(false);show(true)}}>
           作品登记
         </button>
-        <small>STUDIO　/　01</small>
+        <button className={screen?"on":""} onClick={()=>screening(true)}>动态样片</button><small>STUDIO　/　02</small>
       </header>
-      {projects ? (
+      {screen?<Screening/>:projects ? (
         <article>
           <h1>作品登记</h1>
           <p>在 monty-hall 目录准备好配乐后运行以下命令，检查关键帧。</p>
@@ -102,7 +108,7 @@ function Lab() {
                 <Thumbnail
                   {...config}
                   component={m.component}
-                  frameToDisplay={126}
+                  inputProps={params[m.id]??{}} frameToDisplay={[79,117,164,98,158,126,98,109][i]}
                   style={{ width: 45, height: 60 }}
                 />
                 <span>
@@ -139,6 +145,7 @@ function Lab() {
           <aside>
             <h3>INSPECTOR</h3>
             <h2>{titles[index]}</h2>
+ {editable&&<><p>{mechanisms[index][2]}</p><div className="marks">{cues[index].map(([f,name])=><button key={f} onClick={()=>{player.current.pause();player.current.seekTo(f)}}>{name}<small>{f}f</small></button>)}</div></>}
             <small>720 × 960　 /　60 FPS　 /　4.2 S</small>
             {editable ? (
               <section>
@@ -183,7 +190,7 @@ function Lab() {
                   保存
                 </button>{" "}
                 <button onClick={() => variant(false)}>读取</button>{" "}
-                <button onClick={() => change(defaults)}>重置</button>
+                <button onClick={() => change(base)}>重置</button>
                 <p role="status">{message}</p>
               </section>
             ) : (
