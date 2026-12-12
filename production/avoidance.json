@@ -1,0 +1,84 @@
+{
+  "title": "为什么越想努力，反而越想逃避？",
+  "series": "human",
+  "type": "humanities",
+  "secondaryTypes": [
+    "methods"
+  ],
+  "sourceMode": "sourced",
+  "sourceDoc": "production/avoidance.md",
+  "question": "往上一划，到底解决了什么？",
+  "intuition": "越着急，就越应该立刻动手。",
+  "turn": "手机让害怕被拒绝的感觉暂时轻了，简历却还空着。",
+  "payoff": "把能否被选中换成具体做过什么。",
+  "boundary": "求职情节虚构。短期心情调节只是一种可能解释，不能推断所有拖延者的动机。",
+  "references": {
+    "surprisal": "先让人体验松气，再追问究竟缓解了什么。"
+  },
+  "visual": {
+    "treatment": "line-art",
+    "layout": "9:16，上部舞台，下部两行字幕",
+    "typography": "黑体，重点句用薄荷色",
+    "colors": "橘红标记压力，蓝色对应暂时回避，浅绿用于回到任务。"
+  },
+  "audio": {
+    "purpose": "用短促拨弦标出压力上升和敲字。",
+    "readability": "无需开声音即可看懂，转折处保留停顿。"
+  },
+  "comprehension": {
+    "question": "划开手机后，什么变了，什么没变？",
+    "answer": "主角的紧张短暂缓解，任务没有推进。"
+  },
+  "shots": {
+    "S01": {
+      "focus": "山脚小人",
+      "motion": "zoom-out",
+      "meaning": "“今晚，一定要写完。”"
+    },
+    "S02": {
+      "focus": "升高的峰顶",
+      "motion": "trend",
+      "meaning": "光标闪了半天。我一个字也没写。"
+    },
+    "S03": {
+      "focus": "向上滑动的手机",
+      "motion": "flow",
+      "meaning": "那座山，居然真的不见了。"
+    },
+    "S04": {
+      "focus": "回来的山",
+      "motion": "compare",
+      "meaning": "简历还是空的。"
+    },
+    "S05": {
+      "focus": "自责",
+      "motion": "aggregate",
+      "meaning": "奇怪，明明更着急了，我却更想拿起手机。"
+    },
+    "S06": {
+      "focus": "两种结果",
+      "motion": "compare",
+      "meaning": "害怕被拒绝的感觉？它确实轻了一点。"
+    },
+    "S07": {
+      "focus": "反馈环",
+      "motion": "loop",
+      "meaning": "要是再怪自己一遍，下次开头，可能更难。"
+    },
+    "S08": {
+      "focus": "换一个问题",
+      "motion": "morph",
+      "meaning": "只问，“上个项目，我做了什么？”"
+    },
+    "S09": {
+      "focus": "打字",
+      "motion": "flow",
+      "meaning": "没有人立刻录用我。"
+    },
+    "S10": {
+      "focus": "下一行光标",
+      "motion": "zoom-out",
+      "meaning": "如果只写一句，你的第一句会是什么？"
+    }
+  }
+}

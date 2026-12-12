@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #151619;
+  color: #eee;
+  font: 14px system-ui;
+}
+header,
+footer,
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 66px;
+  padding: 0 24px;
+  border-bottom: 1px solid #323338;
+}
+strong {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+  margin-right: 4vw;
+}
+strong:first-letter,
+.on,
+b {
+  color: #c2fa77;
+}
+header small {
+  margin-left: auto;
+}
+button {
+  cursor: pointer;
+  background: #282a2f;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 9px 13px;
+  color: inherit;
+}
+header button,
+nav button {
+  background: none;
+}
+button:hover {
+  background: #383a3f;
+}
+small,
+h3 {
+  display: block;
+  font: 11px monospace;
+  color: #a1a5ab;
+  letter-spacing: 0.7px;
+}
+h3 {
+  margin: 0 0 22px;
+}
+main {
+  display: grid;
+  grid-template-columns: 225px 1fr 290px;
+  height: calc(100dvh - 66px);
+}
+nav,
+aside {
+  overflow: auto;
+  padding: 24px 16px;
+}
+nav button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 5px;
+  gap: 14px;
+}
+nav small {
+  margin-top: 6px;
+}
+nav .active {
+  border-color: #a5cf73;
+  background: #252e22;
+}
+.stage {
+  background:
+    radial-gradient(#27282a 1px, transparent 1px) 0 0/17px 17px,
+    #0c0d0e;
+  display: grid;
+  grid-template-rows: 1fr 65px;
+  min-height: 0;
+  padding: 24px 12px 0;
+}
+.canvas {
+  min-height: 0;
+}
+footer {
+  justify-content: center;
+}
+aside {
+  padding: 25px;
+}
+section {
+  border-top: 1px solid #343539;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+label {
+  display: block;
+  margin-bottom: 22px;
+}
+b {
+  float: right;
+}
+input {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  accent-color: #c2fa77;
+}
+input[type="color"] {
+  border: none;
+  padding: 0;
+  background: none;
+}
+.save {
+  background: #c2fa77;
+  color: #111;
+}
+p {
+  color: #aaa;
+  font-size: 13px;
+}
+code,
+pre {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+  font: 12px/1.7 monospace;
+  background: #0d0e10;
+  color: #ccd7c1;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+article {
+  max-width: 780px;
+  margin: 5vh auto;
+  padding: 20px;
+}
+@media (max-width: 900px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+  }
+  nav button {
+    min-width: 172px;
+    padding: 6px;
+  }
+  nav h3,
+  header small {
+    display: none;
+  }
+  .stage {
+    height: 70dvh;
+    flex: none;
+  }
+  header {
+    padding: 0 10px;
+    gap: 0;
+  }
+  strong {
+    font-size: 15px;
+    margin-right: auto;
+  }
+  header button {
+    padding: 8px;
+  }
+}
+
+.marks{display:flex;gap:6px;margin:16px 0}
+.marks button{flex:1;padding:9px 4px}
+.marks small{margin-top:4px}
+@media(max-width:750px){header{flex-wrap:wrap}header button{font-size:12px;padding:6px}strong{font-size:13px}}
