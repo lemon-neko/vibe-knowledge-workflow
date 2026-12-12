@@ -1,3 +1,4 @@
+import { experiments } from "./Mechanisms";
 import type { ReactNode } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import {
@@ -303,6 +304,7 @@ export function CaptionHandoff() {
 }
 
 export const motionStudies = [
+  ...experiments,
   { id: "MotionStableCamera", component: StableCamera },
   { id: "MotionBeatImpact", component: BeatImpact },
   { id: "MotionCaptionHandoff", component: CaptionHandoff },

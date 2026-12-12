@@ -11,7 +11,9 @@
     "@fontsource-variable/noto-sans-sc": "5.3.1",
     "@remotion/bundler": "4.0.548",
     "@remotion/cli": "4.0.548",
+    "@remotion/player": "4.0.548",
     "@remotion/renderer": "4.0.548",
+    "esbuild": "0.28.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.548"
@@ -32,6 +34,8 @@
     "prep": "python3 scripts/prepare.py",
     "review": "node scripts/render.mjs --review",
     "render": "node scripts/render.mjs",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "studio": "esbuild studio/app.jsx --bundle --outdir=studio/build && echo \"Open studio/index.html\"",
+    "studio:test": "esbuild scripts/lab-check.jsx --bundle --platform=node --packages=external --outfile=studio/build/check.cjs && node studio/build/check.cjs"
   }
 }
