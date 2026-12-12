@@ -5,7 +5,9 @@
     "output": "renders/beat-cut",
     "rerender": {
       "shot": "S03",
-      "before": { "proofNote": "三种情况等可能" }
+      "before": {
+        "proofNote": "三种情况等可能"
+      }
     }
   },
   "life-stock": {
@@ -14,7 +16,9 @@
     "output": "renders/life-stock",
     "rerender": {
       "shot": "S03",
-      "before": { "recoveryLabel": "低位调整" }
+      "before": {
+        "recoveryLabel": "低位调整"
+      }
     }
   },
   "jensen-huang": {
@@ -23,7 +27,14 @@
     "output": "renders/jensen-huang",
     "rerender": {
       "shot": "S03",
-      "before": { "recoveryLabel": "图形芯片转向" }
+      "before": {
+        "recoveryLabel": "图形芯片转向"
+      }
     }
+  },
+  "avoidance": {
+    "composition": "Avoidance",
+    "timeline": "src/avoidance/timeline.json",
+    "output": "renders/avoidance"
   }
 }

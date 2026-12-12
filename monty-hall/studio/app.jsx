@@ -83,12 +83,13 @@ function Lab() {
       {screen?<Screening/>:projects ? (
         <article>
           <h1>作品登记</h1>
+          <a style={{color:"#9ce7cc",fontSize:21}} href="./avoidance.html">▶ 第一期 · 为什么越想努力，反而越想逃避？</a>
           <p>在 monty-hall 目录准备好配乐后运行以下命令，检查关键帧。</p>
           {Object.entries(films).map(([key, film]) => (
             <section key={key}>
               <h2>{film.composition}</h2>
               {film.timeline}
-              <pre>npm run review -- --film {key}</pre>
+              {key==="avoidance"?<pre>npm run lab:render -- AvoidanceReview renders/avoidance-review.mp4</pre>:<pre>npm run review -- --film {key}</pre>}
             </section>
           ))}
         </article>
